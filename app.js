@@ -29,8 +29,13 @@
         }).join('')
       : '<p class="muted">Nothing listed yet.</p>';
 
-    $('members').innerHTML = (team.members || []).map(m => `<li><b>${esc(m.name)}</b>${m.role ? ` · ${esc(m.role)}` : ''}${
-      m.github ? ` · <a href="https://github.com/${encodeURIComponent(m.github)}">@${esc(m.github)}</a>` : ''}</li>`).join('');
+    $('members').innerHTML = (team.members || []).map(m => {
+      const crop = m.github === 'matthewlizak'
+        ? `<div><a href="mn-crop-picker.html">Which crop should we add next?</a></div>`
+        : '';
+      return `<li><b>${esc(m.name)}</b>${m.role ? ` · ${esc(m.role)}` : ''}${
+        m.github ? ` · <a href="https://github.com/${encodeURIComponent(m.github)}">@${esc(m.github)}</a>` : ''}${crop}</li>`;
+    }).join('');
 
     // "Contact us" opens a new Issue on this repo (owner.github.io/repo → github.com/owner/repo/issues/new)
     const host = location.hostname.match(/^([^.]+)\.github\.io$/);

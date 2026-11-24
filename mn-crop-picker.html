@@ -106,17 +106,14 @@ const COLOR_CURRENT = "#c9822b", COLOR_CANDIDATE = "#3f6e9a";
 
 // All rows from the file are kept here in memory while the page is open.
 // Shape: { crop: "SOYBEANS", year: 2023, value: 6123000000 }
-// ME: This is where the data sits while the page is open. Each item is one crop
-// ME: for one year, with its dollar value. It only lives in memory, so refreshing
-// ME: the page reads the file again.
+// ME: This is where the data sits while the page is open. Each item is one crop for one year, with its dollar value. It only lives in memory, so refreshing the page reads the file again.
 let rows = [];
 let rankChart, trendChart;
 
 // ---------- Reading the data ----------
 // On load, fetch the saved CSV from this folder (same way app.js loads team.json).
-// ME: This is where the data comes in. The page asks for download.csv in this
-// ME: folder, and the file picker below can load a different file instead.
-// ME: The page does not call the USDA site itself.
+// ME: This is where the data comes in. The page asks for download.csv in this folder, and the file picker below can load a different file instead.
+// ME: The page does not call the USDA site itself it is simply reading a csv file stored in the site.
 fetch("download.csv")
   .then(r => { if (!r.ok) throw new Error(`download.csv returned ${r.status}`); return r.text(); })
   .then(text => load(parseCSV(text), "download.csv"))
