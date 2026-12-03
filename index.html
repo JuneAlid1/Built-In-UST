@@ -1,44 +1,234 @@
+
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Storefront</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#244b35">
+  <title>UST Harvest Supply | Minnesota Grown</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-<header>
-  <div class="wrap">
-    <p class="eyebrow" id="eyebrow">OPMT 375 Supply Lab</p>
-    <h1 id="name">Loading…</h1>
-    <p class="tagline" id="tagline"></p>
-  </div>
-</header>
-<main class="wrap">
-  <section>
-    <h2>About us</h2>
-    <p id="about"></p>
-  </section>
-  <section>
-    <h2>What we offer</h2>
-    <div id="catalog" class="cards"></div>
-  </section>
-  <section>
-    <h2>How to order</h2>
-    <p id="how"></p>
-    <p><a id="contact" class="button" href="#">Contact us</a></p>
-  </section>
-  <section>
-    <h2>Performance</h2>
-    <p><a href="dashboard/">SCOR dashboard</a></p>
-  </section>
-  <section>
-    <h2>Team</h2>
-    <ul id="members" class="members"></ul>
-  </section>
+  <nav class="navbar">
+    <a href="#" class="brand">
+      <span class="brand-icon">✳</span>
+      <span>UST HARVEST SUPPLY</span>
+    </a>
+    <div class="nav-links">
+      <a href="#about">Our Story</a>
+      <a href="#products">Products</a>
+      <a href="#ordering">How to Order</a>
+      <a href="dashboard/">Performance</a>
+    </div>
+    <a href="#ordering" class="nav-button">Work With Us ↗</a>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-pattern"></div>
+    <div class="hero-content">
+      <div class="eyebrow" id="eyebrow">OPMT 375 SUPPLY LAB · CHAIN A</div>
+
+      <p class="hero-label">MINNESOTA GROWN. DIRECTLY SOURCED.</p>
+
+      <h1 id="name">UST Harvest Supply</h1>
+
+      <p class="hero-description" id="tagline">
+        Minnesota grown wild rice, sweet corn, and sunflower seeds,
+        sourced directly from family farms.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#products" class="button button-gold">
+          Explore Our Products ↘
+        </a>
+        <a href="#about" class="text-link">Discover Our Story →</a>
+      </div>
+
+      <div class="hero-note">
+        <span>✳</span> Supporting Minnesota growers, one harvest at a time.
+      </div>
+    </div>
+    <div class="hero-decoration">
+      <div class="sun"></div>
+      <div class="field field-one"></div>
+      <div class="field field-two"></div>
+      <div class="field field-three"></div>
+      <span class="hero-side-label">ROOTED IN MINNESOTA</span>
+    </div>
+    <div class="hero-bottom">
+      <span>LOCAL SOURCING</span>
+      <span>DIRECT FARM RELATIONSHIPS</span>
+      <span>TRACEABLE INGREDIENTS</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro section-wrap" id="about">
+      <div class="section-label">01 / WHO WE ARE</div>
+      <div class="intro-grid">
+        <h2>Good ingredients<br>start <em>at the source.</em></h2>
+        <div class="intro-copy">
+          <p id="about"></p>
+          <a href="#ordering" class="underlined-link">
+            Let's work together →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="products-section" id="products">
+      <div class="section-wrap">
+        <div class="section-label">02 / OUR PRODUCTS</div>
+        <div class="section-heading">
+          <div>
+            <h2>Harvested here.<br><em>Delivered to you.</em></h2>
+            <p>Three Minnesota ingredients. One reliable sourcing partner.</p>
+          </div>
+          <span class="product-count">03 PRODUCTS</span>
+        </div>
+
+        <div id="catalog" class="cards"></div>
+
+        <p class="product-note">
+          ✳ Every lot includes farm of origin and harvest date.
+        </p>
+      </div>
+    </section>
+
+    <section class="traceability">
+      <div class="trace-content">
+        <div class="section-label light-label">03 / OUR COMMITMENT</div>
+        <h2>Know where your<br>ingredients <em>come from.</em></h2>
+        <p>
+          We believe sourcing should be transparent. Every lot we offer
+          carries its farm of origin and harvest date, giving manufacturers
+          greater visibility into their ingredients and supply chain.
+        </p>
+        <div class="trace-points">
+          <div>
+            <span class="trace-icon">01</span>
+            <strong>Farm of origin</strong>
+            <small>Know which Minnesota farm supplied your ingredients.</small>
+          </div>
+          <div>
+            <span class="trace-icon">02</span>
+            <strong>Harvest date</strong>
+            <small>Know when your ingredients were harvested.</small>
+          </div>
+          <div>
+            <span class="trace-icon">03</span>
+            <strong>Direct sourcing</strong>
+            <small>Products sourced directly from family farms.</small>
+          </div>
+        </div>
+      </div>
+      <div class="trace-art">
+        <div class="trace-circle">
+          <span>FROM THE FARM</span>
+          <strong>TO YOUR<br>SUPPLY CHAIN</strong>
+          <span>MINNESOTA · USA</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="ordering section-wrap" id="ordering">
+      <div class="section-label">04 / GET STARTED</div>
+      <div class="order-grid">
+        <div>
+          <h2>Let's get your<br>next order <em>growing.</em></h2>
+          <p>
+            Need a reliable supply of Minnesota-grown ingredients?
+            Tell us what you need, and our team will work with you
+            to confirm availability and delivery.
+          </p>
+          <a id="contact" href="#" class="button button-green">
+            Place an Order ↗
+          </a>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <span>01</span>
+            <div>
+              <strong>Submit your request</strong>
+              <p>Open an issue with your product, quantity, delivery date, and location.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span>02</span>
+            <div>
+              <strong>We review your order</strong>
+              <p>Our team checks product availability and pricing.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span>03</span>
+            <div>
+              <strong>Receive confirmation</strong>
+              <p>We respond within 5 business days with a price and confirmed delivery date.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="performance">
+      <div class="section-wrap performance-inner">
+        <div>
+          <div class="section-label light-label">05 / MEASURING PERFORMANCE</div>
+          <h2>Better sourcing.<br><em>Measurable results.</em></h2>
+          <p>
+            Explore our supply chain performance and see how we track
+            our operations using the SCOR framework.
+          </p>
+        </div>
+        <a href="dashboard/" class="button button-gold">
+          View SCOR Dashboard ↗
+        </a>
+      </div>
+    </section>
+
+    <section class="team section-wrap">
+      <div class="section-label">06 / THE PEOPLE BEHIND IT</div>
+      <div class="section-heading">
+        <div>
+          <h2>Meet our <em>team.</em></h2>
+          <p>Four people working together to connect Minnesota farms with manufacturers.</p>
+        </div>
+      </div>
+      <ul id="members" class="members"></ul>
+
+      <div class="crop-link">
+        <div>
+          <span class="section-label">LOOKING AHEAD</span>
+          <h3>What should we grow next?</h3>
+          <p>Explore Minnesota agricultural data and help us identify our next sourcing opportunity.</p>
+        </div>
+        <a href="https://junealid1.github.io/Built-In-UST/mn-crop-picker.html">
+          Explore Crop Picker ↗
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <a href="#" class="brand footer-brand">
+        <span class="brand-icon">✳</span>
+        <span>UST HARVEST SUPPLY</span>
+      </a>
+      <span>Rooted in Minnesota. Connected to your supply chain.</span>
+    </div>
+    <div class="footer-bottom">
+      <span>OPMT 375 SUPPLY LAB · SOURCE LINK · CHAIN A</span>
+      <span>© 2026 UST Harvest Supply</span>
+    </div>
+  </footer>
+
   <p class="err" id="err"></p>
-</main>
-<footer class="wrap small">Page content comes from <code>team.json</code> and <code>catalog.json</code> in this repo.</footer>
-<script src="app.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
