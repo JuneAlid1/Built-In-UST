@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCOR dashboard</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+  .wrap.wide { max-width: 1100px; }
+  .tablewrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; background: var(--panel); }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+  td { font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap wide">
+    <p class="eyebrow">OPMT 375 Supply Lab</p>
+    <h1>SCOR dashboard</h1>
+    <p class="tagline">Every metric in <code>dashboard/metrics.csv</code>, next to the incumbent supplier.</p>
+    <p class="small"><a href="../index.html">Back to the storefront</a></p>
+  </div>
+</header>
+<main class="wrap wide">
+  <section>
+    <h2>Metrics</h2>
+    <div class="tablewrap" id="board"></div>
+    <p class="err" id="err"></p>
+  </section>
+</main>
+<footer class="wrap wide small">This page reads <code>metrics.csv</code> in this folder. Each row is one teammate.</footer>
+<script>
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+const LABELS = {
+  pillar: "Pillar",
+  owner: "Owner",
+  metric: "Metric",
+  unit: "Unit",
+  incumbent_value: "Incumbent",
+  our_value: "Our firm",
+  target: "Target",
+  real_company: "Real company",
+  source_url: "Source",
+  as_of: "As of"
+};
+
+function parseCSV(text) {
+  const out = []; let row = [], cell = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+      else if (c === '"') q = false;
+      else cell += c;
+    } else if (c === '"') q = true;
+    else if (c === ",") { row.push(cell); cell = ""; }
+    else if (c === "\n" || c === "\r") {
+      if (c === "\r" && text[i + 1] === "\n") i++;
+      row.push(cell); cell = "";
+      if (row.some(v => v.trim() !== "")) out.push(row);
+      row = [];
+    } else cell += c;
+  }
+  if (cell || row.length) { row.push(cell); if (row.some(v => v.trim() !== "")) out.push(row); }
+  if (!out.length) return { head: [], rows: [] };
+  const head = out.shift().map(h => h.trim());
+  const rows = out.map(r => Object.fromEntries(head.map((h, i) => [h, (r[i] || "").trim()])));
+  return { head, rows };
+}
+
+function cell(key, value) {
+  if (!value || value.toLowerCase() === "null") return "—";
+  if (key === "source_url" && /^https?:\/\//i.test(value)) return `<a href="${esc(value)}">Source</a>`;
+  return esc(value);
+}
+
+function label(key) {
+  return LABELS[key] || key.replace(/_/g, " ");
+}
+
+// ME: This is where the page reads metrics.csv and turns every row into the table.
+async function loadDashboard() {
+  const board = document.getElementById("board");
+  const err = document.getElementById("err");
+  try {
+    const res = await fetch("metrics.csv?v=" + Date.now());
+    if (!res.ok) throw new Error("Could not load metrics.csv (" + res.status + ")");
+    const { head, rows } = parseCSV(await res.text());
+    if (!head.length) throw new Error("metrics.csv has no header row.");
+    if (!rows.length) {
+      board.innerHTML = "<p class=\"muted\">No rows in metrics.csv yet.</p>";
+      return;
+    }
+    board.innerHTML = `<table>
+      <thead><tr>${head.map(h => `<th>${esc(label(h))}</th>`).join("")}</tr></thead>
+      <tbody>${rows.map(row => `<tr>${head.map(h => `<td>${cell(h, row[h])}</td>`).join("")}</tr>`).join("")}</tbody>
+    </table>`;
+  } catch (e) {
+    err.textContent = e.message;
+  }
+}
+
+loadDashboard();
+</script>
+</body>
+</html>
