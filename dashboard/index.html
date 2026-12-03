@@ -31,6 +31,12 @@
   </section>
 </main>
 <footer class="wrap wide small">This page reads <code>metrics.csv</code> in this folder. Each row is one teammate.</footer>
+<script type="text/plain" id="metrics-fallback">pillar, owner, metric, unit, incumbent_value, our_value, target, real_company, source_url, as_of
+PLAN
+SOURCE, Matthew Lizak, Source Cyce Time, Days, 21, 10, null, null, null, null
+MAKE
+DELIVER/RETURN
+</script>
 <script>
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -81,24 +87,34 @@ function label(key) {
   return LABELS[key] || key.replace(/_/g, " ");
 }
 
+function draw(text) {
+  const board = document.getElementById("board");
+  const { head, rows } = parseCSV(text);
+  if (!head.length) throw new Error("metrics.csv has no header row.");
+  if (!rows.length) {
+    board.innerHTML = "<p class=\"muted\">No rows in metrics.csv yet.</p>";
+    return;
+  }
+  board.innerHTML = `<table>
+    <thead><tr>${head.map(h => `<th>${esc(label(h))}</th>`).join("")}</tr></thead>
+    <tbody>${rows.map(row => `<tr>${head.map(h => `<td>${cell(h, row[h])}</td>`).join("")}</tr>`).join("")}</tbody>
+  </table>`;
+}
+
 // ME: This is where the page reads metrics.csv and turns every row into the table.
 async function loadDashboard() {
-  const board = document.getElementById("board");
   const err = document.getElementById("err");
   try {
     const res = await fetch("metrics.csv?v=" + Date.now());
     if (!res.ok) throw new Error("Could not load metrics.csv (" + res.status + ")");
-    const { head, rows } = parseCSV(await res.text());
-    if (!head.length) throw new Error("metrics.csv has no header row.");
-    if (!rows.length) {
-      board.innerHTML = "<p class=\"muted\">No rows in metrics.csv yet.</p>";
+    draw(await res.text());
+  } catch (e) {
+    const saved = document.getElementById("metrics-fallback");
+    if (saved && saved.textContent.trim()) {
+      draw(saved.textContent);
+      err.textContent = "";
       return;
     }
-    board.innerHTML = `<table>
-      <thead><tr>${head.map(h => `<th>${esc(label(h))}</th>`).join("")}</tr></thead>
-      <tbody>${rows.map(row => `<tr>${head.map(h => `<td>${cell(h, row[h])}</td>`).join("")}</tr>`).join("")}</tbody>
-    </table>`;
-  } catch (e) {
     err.textContent = e.message;
   }
 }
