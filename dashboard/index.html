@@ -4,33 +4,176 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SCOR dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css">
 <style>
-  .wrap.wide { max-width: 1100px; }
-  .tablewrap { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; background: var(--panel); }
-  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  th { font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
-  td { font-variant-numeric: tabular-nums; }
+  .dash-page .navbar {
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+  }
+
+  .dash {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 56px 35px 72px;
+  }
+
+  .dash h1 {
+    font-size: clamp(42px, 5vw, 64px);
+    line-height: 1.05;
+    letter-spacing: -1.5px;
+    color: var(--forest);
+    margin: 14px 0 18px;
+  }
+
+  .dash-lede {
+    max-width: 640px;
+    color: #6e786d;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 32px;
+  }
+
+  .dash-lede code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.86em;
+    background: var(--sage);
+    color: var(--forest);
+    padding: 2px 6px;
+    border-radius: 3px;
+  }
+
+  .tablewrap {
+    overflow-x: auto;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--green);
+  }
+
+  .dash-page table {
+    width: 100%;
+    min-width: 980px;
+    border-collapse: collapse;
+    background: #fff;
+  }
+
+  .dash-page th,
+  .dash-page td {
+    text-align: left;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+    line-height: 1.4;
+  }
+
+  .dash-page th {
+    font-family: "DM Sans", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+    background: var(--cream);
+  }
+
+  .dash-page td {
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+
+  .dash-page td.pillar {
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--forest);
+    white-space: nowrap;
+  }
+
+  .dash-page tbody tr:last-child td { border-bottom: 0; }
+
+  .dash-page tbody tr:hover td { background: #f7f4ea; }
+
+  .dash-page td a {
+    color: #97732e;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .dash-page td a:hover { color: var(--forest); }
+
+  .dash-page .muted {
+    color: var(--muted);
+    padding: 18px;
+  }
+
+  .dash-page footer {
+    background: #142a1d;
+    color: #d4dfd0;
+    padding: 22px 35px;
+  }
+
+  .dash-page .footer-note {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    font-size: 12px;
+    letter-spacing: 0.02em;
+  }
+
+  .dash-page .footer-note code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: #fff;
+    font-size: 0.92em;
+  }
+
+  .dash-page .footer-note a {
+    color: var(--gold);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .dash-page .footer-note a:hover { color: #fff; }
+
+  @media (max-width: 600px) {
+    .dash { padding: 40px 22px 56px; }
+    .dash h1 { font-size: 40px; }
+    .dash-page footer { padding: 22px; }
+    .dash-page .footer-note {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
 </style>
 </head>
-<body>
-<header>
-  <div class="wrap wide">
-    <p class="eyebrow">OPMT 375 Supply Lab</p>
-    <h1>SCOR dashboard</h1>
-    <p class="tagline">Every metric in <code>dashboard/metrics.csv</code>, next to the incumbent supplier.</p>
-    <p class="small"><a href="../index.html">Back to the storefront</a></p>
-  </div>
-</header>
-<main class="wrap wide">
-  <section>
-    <h2>Metrics</h2>
-    <div class="tablewrap" id="board"></div>
-    <p class="err" id="err"></p>
-  </section>
+<body class="dash-page">
+<nav class="navbar">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark">H</span>
+    <span>UST <b>HARVEST</b><small>SUPPLY CO.</small></span>
+  </a>
+  <a href="../index.html" class="nav-cta">Back to storefront</a>
+</nav>
+<main class="dash">
+  <p class="section-tag">OPMT 375 SUPPLY LAB</p>
+  <h1>SCOR dashboard</h1>
+  <p class="dash-lede">Every metric in <code>dashboard/metrics.csv</code>, next to the incumbent supplier.</p>
+  <div class="tablewrap" id="board"></div>
+  <p class="err" id="err"></p>
 </main>
-<footer class="wrap wide small">This page reads <code>metrics.csv</code> in this folder. Each row is one teammate.</footer>
+<footer>
+  <div class="footer-note">
+    <span>This page reads <code>metrics.csv</code> in this folder. Each row is one teammate.</span>
+    <a href="../index.html">Back to the storefront</a>
+  </div>
+</footer>
 <script type="text/plain" id="metrics-fallback">pillar, owner, metric, unit, incumbent_value, our_value, target, real_company, source_url, as_of
 PLAN
 SOURCE, Matthew Lizak, Source Cyce Time, Days, 21, 10, null, null, null, null
@@ -97,7 +240,7 @@ function draw(text) {
   }
   board.innerHTML = `<table>
     <thead><tr>${head.map(h => `<th>${esc(label(h))}</th>`).join("")}</tr></thead>
-    <tbody>${rows.map(row => `<tr>${head.map(h => `<td>${cell(h, row[h])}</td>`).join("")}</tr>`).join("")}</tbody>
+    <tbody>${rows.map(row => `<tr>${head.map(h => `<td${h === "pillar" ? ' class="pillar"' : ""}>${cell(h, row[h])}</td>`).join("")}</tr>`).join("")}</tbody>
   </table>`;
 }
 
