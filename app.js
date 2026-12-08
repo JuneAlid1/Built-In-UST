@@ -90,7 +90,7 @@
           ` : ""}
           ${member.github === "matthewlizak" ? `
             <div>
-              <a href="mn-crop-picker.html">Which crop should we add next?</a>
+              <a href="students/matthewlizak/mn-crop-picker.html">Which crop should we add next?</a>
             </div>
           ` : ""}
         </li>
