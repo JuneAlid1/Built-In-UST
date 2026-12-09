@@ -1,5 +1,5 @@
 pillar, owner, metric, unit, incumbent_value, our_value, target, real_company, source_url, as_of
 PLAN,Ali Dehdarooni,Minnesota Sweet Corn Yield,CWT/acre,130 CWT/acre,130 CWT/acre (planning benchmark),130 CWT/acre (planning target),Minnesota sweet corn industry (statewide benchmark),https://www.nass.usda.gov/Publications/Todays_Reports/reports/vegean26.pdf,2025
 Source,Matthew Lizak,Source Cycle Time,days,40,16,20,Cambium (Dallas TX) after deploying Zip - vendor claim,https://zip.com/customers/cambium,2026
-MAKE,Nate Miller,Make Cycle Time,days,% of baseline lead time,100,80,75,AstraZeneca (Wuxi),https://www.weforum.org/media/world-economic-forum-recognizes-leading-companies-transforming-global-manufacturing-with-ai-innovation-bcdb574963/,2024-10-08
+MAKE,Nate Miller,Make Cycle Time,% of baseline lead time,100,80,75,AstraZeneca (Wuxi),https://www.weforum.org/media/world-economic-forum-recognizes-leading-companies-transforming-global-manufacturing-with-ai-innovation-bcdb574963/,2024-10-08
 DELIVER/RETURN
