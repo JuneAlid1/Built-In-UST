@@ -6,7 +6,7 @@ Metric: Make cycle time (% of baseline lead time)
 
 The claim
 
-"Your order is made 20% faster, and you can check its production status at any time."
+"We aim to get your order cleaned, packed and released 20% faster than a typical supplier, and you can check its status at any time."
 
 How it works
 
