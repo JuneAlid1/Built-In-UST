@@ -116,9 +116,8 @@ function parseCSV(text) {
 }
 
 // byCrop["Sweet corn"][2022] = { processing, fresh, total }   (null = withheld)
-// ME: This is where the data is kept while the page is open. byCrop is like a filing cabinet:
-// one drawer per crop, one folder per year, and inside each folder the processing, fresh and total dollars.
-// It only lives in the browser's memory, so it disappears when the page closes and reloads from the CSV next time.
+// ME: This is where the data is kept while the page is open. Tt is not taking the data from the source.
+// ME: It is reading the data taken from the source. It disappears when the page closes and reloads from the CSV next time.
 const byCrop = {};
 function buildLookup(rows) {
   for (const r of rows) {
@@ -146,9 +145,9 @@ function draw() {
   const crop = cropSel.value;
   const from = +fromSlider.value;
   fromLabel.textContent = from;
-  // ME: This is where the data gets changed. First it keeps only the crop picked in the dropdown and the
-  // years from the slider on. Then it draws a green and a gold bar for each year. Last, it averages the
-  // processing share (only years where USDA published both numbers) and picks processing or fresh as the answer.
+  // ME: This is where the data gets changed. It keeps only the crop picked in the dropdown and the
+  // ME: years from the slider on. Then it draws a green and a gold bar for each year. It then averages the
+  // ME: processing share and picks processing or fresh as the answer.
   const years = Object.keys(byCrop[crop]).map(Number).filter(y => y >= from).sort();
   const rows = years.map(y => ({ year: y, p: byCrop[crop][y].processing ?? null, f: byCrop[crop][y].fresh ?? null }));
 
@@ -200,8 +199,8 @@ function draw() {
 // Load the saved copy, fill the crop dropdown, then draw.
 async function start() {
   try {
-    // ME: This is where the data comes in. The page grabs our saved USDA file (processing-share-data.csv)
-    // from the same folder. It never goes to the USDA website, so it still works if that site is down.
+    // ME: This is where the data comes in. The page grabs our saved USDA file
+    // ME: from the same folder. It isn't going to the USDA website, so it still works if that site is down.
     const res = await fetch("processing-share-data.csv");
     if (!res.ok) throw new Error("status " + res.status);
     buildLookup(parseCSV(await res.text()));
