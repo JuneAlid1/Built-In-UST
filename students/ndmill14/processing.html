@@ -1,3 +1,221 @@
-Build one self-contained HTML file that answers this question for a Minnesota agriculture supply chain: Should UST Harvest Supply set up its Make step (cleaning, sorting and lot release) for processing-plant buyers or fresh-market buyers first?
-Use this data source: USDA NASS Quick Stats (https://quickstats.nass.usda.gov/), downloaded as CSV and saved in my folder as processing-share-data.csv. The fields I need are: commodity_desc, class_desc, util_practice_desc, year, Value.
-Add a dropdown or slider to filter by crop and year and a chart that updates when I change it.
+<!doctype html>
+<!--
+  PROMPT USED TO BUILD THIS PAGE
+  Build one self-contained HTML file that answers this question for a Minnesota agriculture supply chain:
+  Should UST Harvest Supply set up its Make step (cleaning, sorting and lot release) for processing-plant buyers or fresh-market buyers first?
+  Use this data source: USDA NASS Quick Stats (https://quickstats.nass.usda.gov/), downloaded as CSV and saved in this folder as processing-share-data.csv.
+  The fields I need are: Year, Commodity, Data Item, Value.
+  Add a dropdown or slider to filter by crop and year and a chart that updates when I change it.
+  Add comments that explain, in plain English, where the data comes from and where it is stored.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Processing or fresh: where should our Make step focus?</title>
+<!--
+  HOW THIS PAGE WORKS (plain English)
+  - SOURCE: U.S. Department of Agriculture, National Agricultural Statistics Service (USDA NASS),
+    Quick Stats: https://quickstats.nass.usda.gov/
+    Query: Program SURVEY, Sector CROPS, Group VEGETABLES, Commodity SWEET CORN / BEANS / PEAS,
+    Category PRODUCTION measured in $, Geographic level STATE, State MINNESOTA, Years 2015-2025, ANNUAL.
+    Results page: https://quickstats.nass.usda.gov/results/2A041952-EA91-37F2-B58A-C587652F881C
+    CSV link:     https://quickstats.nass.usda.gov/data/spreadsheet/2A041952-EA91-37F2-B58A-C587652F881C.csv
+  - DOWNLOADED: 2026-12-09
+  - WHERE THE DATA IS STORED: the Quick Stats download is saved, unchanged, as
+    processing-share-data.csv in this same folder (88 rows). The page uses the rows for sweet corn,
+    snap beans and green peas (processing, fresh market and total). The page loads only that copy,
+    so it keeps working even if the USDA website goes offline.
+  - The page must be opened from a web address (GitHub Pages or a local server). Browsers block a
+    page opened by double-clicking from reading a file next to it.
+-->
+<style>
+  :root { --forest:#1f4d33; --green:#3c8a55; --gold:#c9a24b; --ink:#1d2620; --muted:#6e786d; --line:#e3e0d4; --cream:#faf8f1; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:var(--cream); }
+  main { max-width: 900px; margin: 0 auto; padding: 40px 24px 56px; }
+  .tag { font-size:11px; font-weight:700; letter-spacing:.1em; color:var(--green); text-transform:uppercase; margin:0; }
+  h1 { font-size: clamp(28px, 4vw, 40px); line-height:1.1; color:var(--forest); margin:8px 0 12px; }
+  .lede { color:var(--muted); line-height:1.6; margin:0 0 28px; max-width: 680px; }
+  .controls { display:flex; flex-wrap:wrap; gap:24px; align-items:flex-end; background:#fff; border:1px solid var(--line); padding:18px 20px; }
+  label { display:block; font-size:12px; font-weight:700; color:var(--muted); margin-bottom:6px; text-transform:uppercase; letter-spacing:.06em; }
+  select, input[type=range] { font-size:15px; }
+  select { padding:6px 10px; border:1px solid var(--line); border-radius:4px; background:#fff; }
+  input[type=range] { width:220px; accent-color: var(--green); }
+  .answer { background:#fff; border:1px solid var(--line); border-top:3px solid var(--green); padding:18px 20px; margin:20px 0; font-size:17px; line-height:1.5; }
+  .answer b { color: var(--forest); }
+  .chart { background:#fff; border:1px solid var(--line); padding:16px 12px 8px; }
+  .legend { display:flex; gap:18px; font-size:13px; color:var(--muted); margin:0 0 6px 8px; }
+  .sw { display:inline-block; width:12px; height:12px; border-radius:2px; vertical-align:-1px; margin-right:6px; }
+  svg text { font-family: inherit; }
+  .note { font-size:13px; color:var(--muted); line-height:1.6; margin-top:18px; }
+</style>
+</head>
+<body>
+<main>
+  <p class="tag">UST Harvest Supply · Make pillar · Nate Miller</p>
+  <h1>Should our Make step serve processing plants or the fresh market first?</h1>
+  <p class="lede"><b>Decision:</b> UST Harvest Supply has to choose which buyers to build its Make step (cleaning, sorting and lot release) around first. This page splits each crop's dollar value in Minnesota into the part sold to <b>processing</b> plants (canned, frozen) and the part sold <b>fresh</b>. Whichever market is bigger is where to start.</p>
+
+  <div class="controls">
+    <div>
+      <label for="crop">Crop</label>
+      <select id="crop"></select>
+    </div>
+    <div>
+      <label for="from">From year: <span id="fromLabel"></span></label>
+      <input type="range" id="from" min="2015" max="2025" step="1" value="2015">
+    </div>
+  </div>
+
+  <div class="answer" id="answer"></div>
+
+  <div class="chart">
+    <div class="legend">
+      <span><span class="sw" style="background:var(--forest)"></span>Processing</span>
+      <span><span class="sw" style="background:var(--gold)"></span>Fresh market</span>
+      <span><span class="sw" style="background:#fff;border:1px dashed #b9b4a4"></span>Not published</span>
+    </div>
+    <svg id="svg" viewBox="0 0 860 360" width="100%" role="img" aria-label="Bar chart of processing and fresh market value by year"></svg>
+  </div>
+
+  <p class="note">
+    <b>Source:</b> USDA NASS Quick Stats, Minnesota, statewide, value of production in dollars, 2015–2025, downloaded 2026-12-09 and saved in this folder as <code>processing-share-data.csv</code>.
+    <b>Gaps:</b> USDA withholds a number (marked "(D)" in the data) when publishing it could reveal a single farm's or company's figures, so some years have no bar. A few years are also missing from the download itself. Values are dollars, not pounds or tons, so a change can come from price as well as volume.
+  </p>
+</main>
+
+<script>
+// LOADING THE DATA
+// The page reads processing-share-data.csv from this folder (our saved copy of the USDA NASS data).
+// Columns used: "Year", "Data Item" (crop + how it was sold) and "Value" (dollars).
+// "(D)" in Value means USDA withheld the number to protect one farm's or company's figures.
+// Data Item looks like "SWEET CORN, PROCESSING - PRODUCTION, MEASURED IN $".
+const CROPS = [["SWEET CORN", "Sweet corn"], ["BEANS, SNAP", "Snap beans"], ["PEAS, GREEN", "Green peas"]];
+function readItem(item) {
+  const crop = CROPS.find(([code]) => item.startsWith(code + " -") || item.startsWith(code + ","));
+  if (!crop) return null;
+  const kind = item.includes(", PROCESSING -") ? "processing" : item.includes(", FRESH MARKET -") ? "fresh" : "total";
+  return [crop[1], kind];
+}
+
+// Small CSV reader that handles quoted values like "3,804,000".
+function parseCSV(text) {
+  const out = []; let row = [], cell = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; } else if (c === '"') q = false; else cell += c; }
+    else if (c === '"') q = true;
+    else if (c === ",") { row.push(cell); cell = ""; }
+    else if (c === "\n" || c === "\r") { if (c === "\r" && text[i + 1] === "\n") i++; row.push(cell); cell = ""; if (row.some(v => v.trim())) out.push(row); row = []; }
+    else cell += c;
+  }
+  if (cell || row.length) { row.push(cell); if (row.some(v => v.trim())) out.push(row); }
+  const head = out.shift().map(h => h.trim());
+  return out.map(r => Object.fromEntries(head.map((h, i) => [h, (r[i] || "").trim()])));
+}
+
+// byCrop["Sweet corn"][2022] = { processing, fresh, total }   (null = withheld)
+// ME: This is where the data is kept while the page is open. byCrop is like a filing cabinet:
+// one drawer per crop, one folder per year, and inside each folder the processing, fresh and total dollars.
+// It only lives in the browser's memory, so it disappears when the page closes and reloads from the CSV next time.
+const byCrop = {};
+function buildLookup(rows) {
+  for (const r of rows) {
+    const found = readItem(r["Data Item"] || "");
+    if (!found) continue;
+    const [crop, kind] = found;
+    const value = r.Value === "(D)" || r.Value === "" ? null : Number(r.Value.replace(/,/g, ""));
+    byCrop[crop] ??= {};
+    byCrop[crop][+r.Year] ??= {};
+    byCrop[crop][+r.Year][kind] = value;
+  }
+}
+
+const cropSel = document.getElementById("crop");
+const fromSlider = document.getElementById("from");
+const fromLabel = document.getElementById("fromLabel");
+const svg = document.getElementById("svg");
+const answer = document.getElementById("answer");
+
+
+const money = v => "$" + (v >= 1e6 ? (v / 1e6).toFixed(1) + "M" : (v / 1e3).toFixed(0) + "K");
+
+// Redraw the chart and the answer sentence whenever the dropdown or slider changes.
+function draw() {
+  const crop = cropSel.value;
+  const from = +fromSlider.value;
+  fromLabel.textContent = from;
+  // ME: This is where the data gets changed. First it keeps only the crop picked in the dropdown and the
+  // years from the slider on. Then it draws a green and a gold bar for each year. Last, it averages the
+  // processing share (only years where USDA published both numbers) and picks processing or fresh as the answer.
+  const years = Object.keys(byCrop[crop]).map(Number).filter(y => y >= from).sort();
+  const rows = years.map(y => ({ year: y, p: byCrop[crop][y].processing ?? null, f: byCrop[crop][y].fresh ?? null }));
+
+  // Chart layout
+  const W = 860, H = 360, L = 64, R = 16, T = 16, B = 40;
+  const max = Math.max(1, ...rows.flatMap(r => [r.p ?? 0, r.f ?? 0]));
+  const yScale = v => T + (H - T - B) * (1 - v / max);
+  const slot = (W - L - R) / Math.max(rows.length, 1);
+  const bw = Math.min(28, slot / 2.6);
+  let out = "";
+
+  // Horizontal gridlines with dollar labels
+  for (let i = 0; i <= 4; i++) {
+    const v = max * i / 4, y = yScale(v);
+    out += `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" stroke="#eee"/>`;
+    out += `<text x="${L - 8}" y="${y + 4}" font-size="11" fill="#6e786d" text-anchor="end">${money(v)}</text>`;
+  }
+
+  // One pair of bars per year: processing (green) and fresh (gold).
+  // A withheld value is drawn as a dashed outline so the gap is visible.
+  rows.forEach((r, i) => {
+    const cx = L + slot * i + slot / 2;
+    [[r.p, "#1f4d33", cx - bw - 2], [r.f, "#c9a24b", cx + 2]].forEach(([v, color, x]) => {
+      if (v === null) {
+        out += `<rect x="${x}" y="${T + 4}" width="${bw}" height="${H - T - B - 4}" fill="none" stroke="#b9b4a4" stroke-dasharray="4 3"><title>${r.year}: not published (withheld by USDA or not in the download)</title></rect>`;
+      } else {
+        const y = yScale(v);
+        out += `<rect x="${x}" y="${y}" width="${bw}" height="${H - B - y}" fill="${color}" rx="2"><title>${r.year}: ${money(v)}</title></rect>`;
+      }
+    });
+    out += `<text x="${cx}" y="${H - B + 18}" font-size="12" fill="#1d2620" text-anchor="middle">${r.year}</text>`;
+  });
+  svg.innerHTML = out;
+
+  // The answer sentence: average processing share over years where both numbers are published.
+  const both = rows.filter(r => r.p !== null && r.f !== null);
+  if (!both.length) {
+    answer.innerHTML = `USDA withheld the processing or fresh value for <b>${crop}</b> in every year from ${from}, so the split can't be shown. Try another crop or an earlier start year.`;
+    return;
+  }
+  const share = both.reduce((s, r) => s + r.p / (r.p + r.f), 0) / both.length;
+  const latest = both[both.length - 1];
+  const pick = share >= 0.5
+    ? `<b>Decision: build our Make step for processing-plant buyers first</b> (large lots, complete lot records, fast release).`
+    : `<b>Decision: build our Make step for fresh-market buyers first</b> (smaller lots, fast turnaround to stores).`;
+  answer.innerHTML = `${pick}<br>From ${from} on, an average of <b>${Math.round(share * 100)}%</b> of Minnesota's ${crop.toLowerCase()} value went to processing plants (${both.length} year${both.length > 1 ? "s" : ""} with both numbers published). In ${latest.year}, processing was <b>${money(latest.p)}</b> and fresh market was <b>${money(latest.f)}</b>.`;
+}
+
+// Load the saved copy, fill the crop dropdown, then draw.
+async function start() {
+  try {
+    // ME: This is where the data comes in. The page grabs our saved USDA file (processing-share-data.csv)
+    // from the same folder. It never goes to the USDA website, so it still works if that site is down.
+    const res = await fetch("processing-share-data.csv");
+    if (!res.ok) throw new Error("status " + res.status);
+    buildLookup(parseCSV(await res.text()));
+  } catch (e) {
+    answer.innerHTML = "Couldn't load <b>processing-share-data.csv</b> (" + e.message + "). It has to sit in the same folder as this page, and the page has to be opened from a web address (GitHub Pages or a local server), not by double-clicking the file.";
+    return;
+  }
+  for (const crop of Object.keys(byCrop).sort()) cropSel.add(new Option(crop, crop));
+  if (byCrop["Sweet corn"]) cropSel.value = "Sweet corn";   // start on one of our team's products
+  cropSel.addEventListener("change", draw);
+  fromSlider.addEventListener("input", draw);
+  draw();
+}
+start();
+</script>
+</body>
+</html>
