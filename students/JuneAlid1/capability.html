@@ -5,65 +5,216 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>UST Harvest Supply | Planning Capability</title>
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             font-family: Arial, sans-serif;
-            max-width: 850px;
-            margin: 40px auto;
-            padding: 20px;
-            line-height: 1.6;
-            color: #263238;
-            background: #f5f7f5;
+            margin: 0;
+            padding: 40px 20px;
+            line-height: 1.7;
+            color: #26382d;
+            background: #f3f6f1;
         }
-        h1, h2 {
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+        }
+
+        header {
+            background: #285943;
+            color: white;
+            padding: 38px;
+            border-radius: 14px;
+            margin-bottom: 25px;
+        }
+
+        header h1 {
+            margin: 0 0 8px;
+            font-size: 32px;
+        }
+
+        header p {
+            margin: 0;
+            color: #e0eadf;
+        }
+
+        .tag {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 5px 13px;
+            background: #e1eddf;
             color: #285943;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
         }
+
         section {
             background: white;
-            padding: 22px;
+            padding: 27px;
             margin: 20px 0;
-            border-radius: 10px;
+            border: 1px solid #dce5dc;
+            border-radius: 12px;
+        }
+
+        h2 {
+            color: #285943;
+            margin-top: 0;
+            font-size: 22px;
+        }
+
+        a {
+            color: #285943;
+            font-weight: bold;
+        }
+
+        .metric {
+            background: #f3f6f1;
+            padding: 17px;
+            border-radius: 9px;
+            margin: 12px 0;
+        }
+
+        .metric strong {
+            color: #285943;
+        }
+
+        .note {
+            font-size: 14px;
+            color: #5c6a60;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #647267;
+            font-size: 13px;
         }
     </style>
 </head>
+
 <body>
+<div class="container">
 
+<header>
     <h1>UST Harvest Supply</h1>
-    <p>Planning Capability | Plan Pillar</p>
+    <p>Planning Capability | Supply Chain &amp; Operations</p>
+    <span class="tag">PLAN PILLAR</span>
+</header>
 
-    <section>
-        <h2>1. Our Claim</h2>
-        <p>
-            UST Harvest Supply helps buyers make better sourcing and
-            planning decisions by organizing Minnesota agricultural
-            production information for wild rice, sweet corn, and sunflower seeds.
-        </p>
-    </section>
+<section>
+    <h2>1. Our Claim</h2>
+    <p>
+        UST Harvest Supply helps manufacturers make better sourcing
+        and planning decisions by organizing Minnesota agricultural
+        production information for wild rice, sweet corn, and sunflower
+        seeds, while providing farm-level information to support
+        product traceability and availability confirmation.
+    </p>
+</section>
 
-    <section>
-        <h2>2. How It Works</h2>
-        <p>
-            Our system improves the information flow by collecting and
-            organizing agricultural data from USDA NASS, including crop
-            production information for Minnesota. It allows our sourcing
-            team to compare different crops and use the information to
-            support decisions about sourcing, supply planning, and product
-            availability. An AI agent could help collect, classify, and
-            organize the data and identify differences between crops.
-        </p>
-    </section>
+<section>
+    <h2>2. The Proof</h2>
+    <p>
+        Our planning metric is Minnesota sweet corn yield, measured
+        in hundredweight per acre (CWT/acre).
+    </p>
 
-    <section>
-        <h2>3. Our New Constraint</h2>
-        <p>
-            One limitation is data quality. Statewide agricultural
-            production numbers do not necessarily represent the amount
-            of product available for our firm to purchase. If we rely
-            only on this information, we could make inaccurate planning
-            decisions about how much product we can source and offer
-            to buyers. We still need updated information directly from
-            farms to make more reliable decisions.
-        </p>
-    </section>
+    <div class="metric">
+        <p><strong>Planning target:</strong> 130 CWT/acre</p>
+        <p><strong>UST Harvest Supply:</strong> Not yet measured</p>
+    </div>
 
+    <p class="note">
+        The 130 CWT/acre figure is a preliminary planning reference,
+        not a measured result achieved by UST Harvest Supply. We will
+        validate this benchmark against future USDA NASS data before
+        making a sourcing performance claim.
+    </p>
+</section>
+
+<section>
+    <h2>3. How It Works</h2>
+    <p>
+        Our system improves information flow by organizing agricultural
+        production data from USDA NASS and information collected directly
+        from farm suppliers. The information includes crop type, production
+        quantity, production year, farm of origin, and harvest date for
+        wild rice, sweet corn, and sunflower seeds.
+    </p>
+
+    <p>
+        Our sourcing team compares products, evaluates potential supply
+        opportunities, and supports planning decisions. An AI agent could
+        help collect, classify, and organize records and identify missing
+        or inconsistent data, while our team verifies availability directly
+        with farms.
+    </p>
+</section>
+
+<section>
+    <h2>4. Real-World Example</h2>
+    <p>
+        Direct coordination with agricultural suppliers can improve
+        sourcing visibility. Documented farm relationships, crop information,
+        and timely availability checks can help buyers reduce uncertainty
+        and plan around supply constraints.
+    </p>
+
+    <p>
+        This example illustrates the kind of closer supplier coordination
+        UST Harvest Supply would apply in Minnesota: confirm production,
+        validate availability, and share updated crop information with
+        manufacturers rather than relying only on statewide estimates.
+    </p>
+</section>
+
+<section>
+    <h2>5. The New Constraint</h2>
+    <p>
+        Statewide agricultural production statistics show how much of a
+        crop is produced across Minnesota, but they do not show how much
+        an individual farm has available to sell. Relying only on those
+        totals could cause us to promise more product than suppliers can
+        provide by a specific delivery date.
+    </p>
+
+    <p>
+        We manage this risk by treating statewide data as a planning
+        reference and confirming quantities, pricing, and delivery dates
+        directly with farms before accepting an order. Each lot will also
+        include its farm of origin and harvest date to support traceability.
+    </p>
+</section>
+
+<section>
+    <h2>6. Explore Our Data</h2>
+    <p>
+        Explore our agricultural data page to compare Minnesota crop
+        information and understand the data behind our sourcing and
+        planning decisions.
+    </p>
+
+    <p>
+        <a href="index.html">
+            View the Harvest-to-Screen Agricultural Data Page →
+        </a>
+    </p>
+
+    <p class="note">
+        Data sources: USDA National Agricultural Statistics Service
+        (USDA NASS) and the Minnesota DNR. Source details are documented
+        in <a href="decision-and-source.md">decision-and-source.md</a>.
+    </p>
+</section>
+
+<footer>
+    UST Harvest Supply | University of St. Thomas | 2026
+</footer>
+
+</div>
 </body>
 </html>
