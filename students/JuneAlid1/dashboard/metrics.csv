@@ -1,2 +1,2 @@
-pillar,team,metric,unit,capability,company,digital_system,source_url,source_type
-Source,Chain A,Supplier On-Time In Full (OTIF),%,Reliable delivery of correct quantities by confirmed dates,Walmart,Advanced Ship Notice (ASN),https://corporate.walmart.com/content/dam/corporate/documents/suppliers/requirements/supply-chain-packaging-guide.pdf,Company source
+pillar,owner,metric,unit,incumbent_value,our_value,target,real_company,source_url,as_of
+Plan,Ali,Minnesota Sweet Corn Yield,CWT/acre,130,130 (planning benchmark),130 (planning target),Minnesota sweet corn industry,https://www.nass.usda.gov/Publications/Todays_Reports/reports/vegean26.pdf,2025
