@@ -1,268 +1,582 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SCOR dashboard</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css">
-<style>
-  .dash-page .navbar {
-    border-bottom: 1px solid var(--line);
-    position: sticky;
-    top: 0;
-  }
-
-  .dash {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 56px 35px 72px;
-  }
-
-  .dash h1 {
-    font-size: clamp(42px, 5vw, 64px);
-    line-height: 1.05;
-    letter-spacing: -1.5px;
-    color: var(--forest);
-    margin: 14px 0 18px;
-  }
-
-  .dash-lede {
-    max-width: 640px;
-    color: #6e786d;
-    font-size: 15px;
-    line-height: 1.7;
-    margin-bottom: 32px;
-  }
-
-  .dash-lede code {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 0.86em;
-    background: var(--sage);
-    color: var(--forest);
-    padding: 2px 6px;
-    border-radius: 3px;
-  }
-
-  .tablewrap {
-    overflow-x: auto;
-    background: #fff;
-    border: 1px solid var(--line);
-    border-top: 3px solid var(--green);
-  }
-
-  .dash-page table {
-    width: 100%;
-    min-width: 980px;
-    border-collapse: collapse;
-    background: #fff;
-  }
-
-  .dash-page th,
-  .dash-page td {
-    text-align: left;
-    padding: 14px 16px;
-    border-bottom: 1px solid var(--line);
-    vertical-align: top;
-    line-height: 1.4;
-  }
-
-  .dash-page th {
-    font-family: "DM Sans", sans-serif;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
-    white-space: nowrap;
-    background: var(--cream);
-  }
-
-  .dash-page td {
-    font-size: 14px;
-    font-variant-numeric: tabular-nums;
-    color: var(--ink);
-  }
-
-  .dash-page td.pillar {
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    color: var(--forest);
-    white-space: nowrap;
-  }
-
-  .dash-page tbody tr:last-child td { border-bottom: 0; }
-
-  .dash-page tbody tr:hover td { background: #f7f4ea; }
-
-  .dash-page td a {
-    color: #97732e;
-    font-weight: 700;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
-  .dash-page td a:hover { color: var(--forest); }
-
-  .dash-page .muted {
-    color: var(--muted);
-    padding: 18px;
-  }
-
-  .dash-page footer {
-    background: #142a1d;
-    color: #d4dfd0;
-    padding: 22px 35px;
-  }
-
-  .dash-page .footer-note {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-    font-size: 12px;
-    letter-spacing: 0.02em;
-  }
-
-  .dash-page .footer-note code {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    color: #fff;
-    font-size: 0.92em;
-  }
-
-  .dash-page .footer-note a {
-    color: var(--gold);
-    font-weight: 700;
-    white-space: nowrap;
-  }
-
-  .dash-page .footer-note a:hover { color: #fff; }
-
-  @media (max-width: 600px) {
-    .dash { padding: 40px 22px 56px; }
-    .dash h1 { font-size: 40px; }
-    .dash-page footer { padding: 22px; }
-    .dash-page .footer-note {
-      flex-direction: column;
-      align-items: flex-start;
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#193727">
+  <title>SCOR Dashboard | UST Harvest Supply</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=4">
+  <style>
+    .dash-page {
+      background: #f5eedc;
+      min-height: 100vh;
     }
-  }
-</style>
+
+    .dash-page .navbar {
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .dash-shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 58px 35px 82px;
+    }
+
+    .dash-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 30px;
+      margin: 18px 0 38px;
+    }
+
+    .dash-heading h1 {
+      max-width: 760px;
+      font-size: clamp(44px, 6vw, 72px);
+      line-height: 1;
+      letter-spacing: -2.5px;
+      color: var(--forest);
+      margin: 10px 0 0;
+    }
+
+    .dash-heading h1 em {
+      color: #9a7839;
+    }
+
+    .last-updated {
+      min-width: 150px;
+      border-top: 1px solid #d2cbb8;
+      padding-top: 12px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-align: right;
+      text-transform: uppercase;
+    }
+
+    .pillar-track {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      border: 1px solid #ddd7c6;
+      background: var(--paper);
+      margin-bottom: 24px;
+    }
+
+    .pillar {
+      min-height: 82px;
+      padding: 18px;
+      border-right: 1px solid #e5e0d3;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .pillar:last-child { border-right: 0; }
+
+    .pillar-name {
+      color: var(--forest);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+    }
+
+    .pillar-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #8a907f;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .pillar-status::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #c7cbbb;
+    }
+
+    .pillar.active .pillar-status {
+      color: var(--green);
+    }
+
+    .pillar.active .pillar-status::before {
+      background: var(--gold);
+      box-shadow: 0 0 0 3px #d9ac4b26;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .metric-card {
+      background: var(--paper);
+      border: 1px solid #e2dccd;
+      border-top: 3px solid var(--green);
+      padding: 24px;
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .metric-card.plan { border-top-color: #d9ac4b; }
+    .metric-card.source { border-top-color: #426849; }
+    .metric-card.make { border-top-color: #7d966f; }
+
+    .metric-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: #899184;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    .metric-card h2 {
+      max-width: 300px;
+      font-size: 23px;
+      line-height: 1.25;
+      letter-spacing: -.5px;
+      margin: 18px 0 20px;
+    }
+
+    .metric-values {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .metric-value {
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+    }
+
+    .metric-value span {
+      display: block;
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+    }
+
+    .metric-value strong {
+      display: block;
+      color: var(--forest);
+      font-family: "Playfair Display", serif;
+      font-size: 32px;
+      line-height: 1.2;
+      margin-top: 5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric-value.target strong {
+      color: #9a7839;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      margin-top: 16px;
+      padding: 6px 9px;
+      border-radius: 20px;
+      background: #edf2e8;
+      color: var(--green);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .7px;
+      text-transform: uppercase;
+    }
+
+    .status.watch {
+      background: #f4ead2;
+      color: #8a692e;
+    }
+
+    .status.behind {
+      background: #f2ded6;
+      color: #9b503d;
+    }
+
+    .detail-panel {
+      background: var(--paper);
+      border: 1px solid #e2dccd;
+      margin-top: 24px;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .detail-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .detail-header h2 {
+      font-size: 25px;
+      color: var(--forest);
+    }
+
+    .detail-header span {
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .tablewrap {
+      overflow-x: auto;
+    }
+
+    .dash-page table {
+      width: 100%;
+      min-width: 900px;
+      border-collapse: collapse;
+    }
+
+    .dash-page th,
+    .dash-page td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .dash-page th {
+      background: #f8f5ec;
+      color: #7e887b;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .dash-page td {
+      color: var(--ink);
+      font-size: 12px;
+      line-height: 1.5;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dash-page tbody tr:last-child td { border-bottom: 0; }
+    .dash-page tbody tr:hover td { background: #faf8f1; }
+
+    .dash-page td.pillar {
+      color: var(--forest);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .8px;
+    }
+
+    .dash-page td a {
+      color: #97732e;
+      font-weight: 800;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .dash-page .muted {
+      color: var(--muted);
+      padding: 24px;
+    }
+
+    .dash-page footer {
+      background: #142a1d;
+      color: #d4dfd0;
+      padding: 24px 35px;
+    }
+
+    .footer-note {
+      max-width: 1130px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      font-size: 11px;
+    }
+
+    .footer-note a {
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    @media (max-width: 900px) {
+      .metric-grid { grid-template-columns: 1fr 1fr; }
+      .pillar { padding: 14px 12px; }
+    }
+
+    @media (max-width: 600px) {
+      .dash-shell { padding: 42px 22px 62px; }
+      .dash-heading { align-items: start; flex-direction: column; }
+      .dash-heading h1 { font-size: 44px; }
+      .last-updated { text-align: left; }
+      .pillar-track { grid-template-columns: 1fr; }
+      .pillar {
+        min-height: 58px;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .pillar:last-child { border-bottom: 0; }
+      .metric-grid { grid-template-columns: 1fr; }
+      .detail-header { align-items: start; flex-direction: column; }
+      .dash-page footer { padding: 22px; }
+      .footer-note { align-items: start; flex-direction: column; }
+    }
+  </style>
 </head>
 <body class="dash-page">
-<nav class="navbar">
-  <a class="brand" href="../index.html">
-    <span class="brand-mark">H</span>
-    <span>UST <b>HARVEST</b><small>SUPPLY CO.</small></span>
-  </a>
-  <a href="../index.html" class="nav-cta">Back to storefront</a>
-</nav>
-<main class="dash">
-  <p class="section-tag">OPMT 375 SUPPLY LAB</p>
-  <h1>SCOR dashboard</h1>
-  <p class="dash-lede">Every metric in <code>dashboard/metrics.csv</code>, next to the incumbent supplier.</p>
-  <div class="tablewrap" id="board"></div>
-  <p class="err" id="err"></p>
-</main>
-<footer>
-  <div class="footer-note">
-    <span>This page reads <code>metrics.csv</code> in this folder. Each row is one teammate.</span>
-    <a href="../index.html">Back to the storefront</a>
-  </div>
-</footer>
-<script type="text/plain" id="metrics-fallback">pillar, owner, metric, unit, incumbent_value, our_value, target, real_company, source_url, as_of
-PLAN
-SOURCE, Matthew Lizak, Source Cyce Time, Days, 21, 10, null, null, null, null
-MAKE
-DELIVER/RETURN
+  <nav class="navbar">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">H</span>
+      <span>UST <b>HARVEST</b><small>SUPPLY CO.</small></span>
+    </a>
+    <a href="../index.html" class="nav-cta">Back to storefront</a>
+  </nav>
+
+  <main class="dash-shell">
+    <p class="section-tag">OPMT 375 SUPPLY LAB / CHAIN A</p>
+    <div class="dash-heading">
+      <h1>Measured by <em>SCOR.</em></h1>
+      <div class="last-updated" id="lastUpdated">Loading metrics</div>
+    </div>
+
+    <div class="pillar-track" aria-label="SCOR pillar coverage">
+      <div class="pillar active" data-pillar="PLAN"><span class="pillar-name">Plan</span><span class="pillar-status">Active</span></div>
+      <div class="pillar active" data-pillar="SOURCE"><span class="pillar-name">Source</span><span class="pillar-status">Active</span></div>
+      <div class="pillar active" data-pillar="MAKE"><span class="pillar-name">Make</span><span class="pillar-status">Active</span></div>
+      <div class="pillar" data-pillar="DELIVER"><span class="pillar-name">Deliver</span><span class="pillar-status">Not measured</span></div>
+      <div class="pillar" data-pillar="RETURN"><span class="pillar-name">Return</span><span class="pillar-status">Not measured</span></div>
+    </div>
+
+    <section class="metric-grid" id="metricCards" aria-label="SCOR metrics">
+      <p class="muted">Loading metrics...</p>
+    </section>
+
+    <section class="detail-panel">
+      <div class="detail-header">
+        <h2>Benchmark detail</h2>
+        <span id="metricCount">Source: metrics.csv</span>
+      </div>
+      <div class="tablewrap" id="board"></div>
+    </section>
+    <p class="err" id="err"></p>
+  </main>
+
+  <footer>
+    <div class="footer-note">
+      <span>This dashboard reads <strong>metrics.csv</strong> in this folder.</span>
+      <a href="../index.html">Back to the storefront →</a>
+    </div>
+  </footer>
+
+  <script type="text/plain" id="metrics-fallback">pillar, owner, metric, unit, incumbent_value, our_value, target, real_company, source_url, as_of
+PLAN,Ali,Crop Yield Forecasting Accuracy,%,88,95,92,NatureSweet,https://calibo.com/resources/case-studies/agriculture-company-mid-sized-usa/,2026-12-12
+SOURCE,Matthew Lizak,Source Cycle Time,days,40,16,20,Cambium (Dallas TX) after deploying Zip - vendor claim,https://zip.com/customers/cambium,2026
+MAKE,Nate Miller,Make Cycle Time,% of baseline lead time,100,80,75,AstraZeneca (Wuxi),https://www.weforum.org/media/world-economic-forum-recognizes-leading-companies-transforming-global-manufacturing-with-ai-innovation-bcdb574963/,2024-10-08
 </script>
-<script>
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-const LABELS = {
-  pillar: "Pillar",
-  owner: "Owner",
-  metric: "Metric",
-  unit: "Unit",
-  incumbent_value: "Incumbent",
-  our_value: "Our firm",
-  target: "Target",
-  real_company: "Real company",
-  source_url: "Source",
-  as_of: "As of"
-};
+  <script>
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
 
-function parseCSV(text) {
-  const out = []; let row = [], cell = "", q = false;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    if (q) {
-      if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; }
-      else if (c === '"') q = false;
-      else cell += c;
-    } else if (c === '"') q = true;
-    else if (c === ",") { row.push(cell); cell = ""; }
-    else if (c === "\n" || c === "\r") {
-      if (c === "\r" && text[i + 1] === "\n") i++;
-      row.push(cell); cell = "";
-      if (row.some(v => v.trim() !== "")) out.push(row);
-      row = [];
-    } else cell += c;
-  }
-  if (cell || row.length) { row.push(cell); if (row.some(v => v.trim() !== "")) out.push(row); }
-  if (!out.length) return { head: [], rows: [] };
-  const head = out.shift().map(h => h.trim());
-  const rows = out.map(r => Object.fromEntries(head.map((h, i) => [h, (r[i] || "").trim()])));
-  return { head, rows };
-}
+    const LABELS = {
+      pillar: "Pillar", owner: "Owner", metric: "Metric", unit: "Unit",
+      incumbent_value: "Incumbent", our_value: "Our firm", target: "Target",
+      real_company: "Real company", source_url: "Source", as_of: "As of"
+    };
 
-function cell(key, value) {
-  if (!value || value.toLowerCase() === "null") return "—";
-  if (key === "source_url" && /^https?:\/\//i.test(value)) return `<a href="${esc(value)}">Source</a>`;
-  return esc(value);
-}
-
-function label(key) {
-  return LABELS[key] || key.replace(/_/g, " ");
-}
-
-function draw(text) {
-  const board = document.getElementById("board");
-  const { head, rows } = parseCSV(text);
-  if (!head.length) throw new Error("metrics.csv has no header row.");
-  if (!rows.length) {
-    board.innerHTML = "<p class=\"muted\">No rows in metrics.csv yet.</p>";
-    return;
-  }
-  board.innerHTML = `<table>
-    <thead><tr>${head.map(h => `<th>${esc(label(h))}</th>`).join("")}</tr></thead>
-    <tbody>${rows.map(row => `<tr>${head.map(h => `<td${h === "pillar" ? ' class="pillar"' : ""}>${cell(h, row[h])}</td>`).join("")}</tr>`).join("")}</tbody>
-  </table>`;
-}
-
-// ME: This is where the page reads metrics.csv and turns every row into the table.
-async function loadDashboard() {
-  const err = document.getElementById("err");
-  try {
-    const res = await fetch("metrics.csv?v=" + Date.now());
-    if (!res.ok) throw new Error("Could not load metrics.csv (" + res.status + ")");
-    draw(await res.text());
-  } catch (e) {
-    const saved = document.getElementById("metrics-fallback");
-    if (saved && saved.textContent.trim()) {
-      draw(saved.textContent);
-      err.textContent = "";
-      return;
+    function parseCSV(text) {
+      const out = [];
+      let row = [], cell = "", quoted = false;
+      for (let i = 0; i < text.length; i++) {
+        const c = text[i];
+        if (quoted) {
+          if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+          else if (c === '"') quoted = false;
+          else cell += c;
+        } else if (c === '"') {
+          quoted = true;
+        } else if (c === ",") {
+          row.push(cell); cell = "";
+        } else if (c === "\n" || c === "\r") {
+          if (c === "\r" && text[i + 1] === "\n") i++;
+          row.push(cell); cell = "";
+          if (row.some(v => v.trim() !== "")) out.push(row);
+          row = [];
+        } else {
+          cell += c;
+        }
+      }
+      if (cell || row.length) {
+        row.push(cell);
+        if (row.some(v => v.trim() !== "")) out.push(row);
+      }
+      if (!out.length) return { head: [], rows: [] };
+      const head = out.shift().map(h => h.trim());
+      const rows = out.map(r => Object.fromEntries(
+        head.map((h, i) => [h, (r[i] || "").trim()])
+      ));
+      return { head, rows };
     }
-    err.textContent = e.message;
-  }
-}
 
-loadDashboard();
-</script>
+    function hasValue(value) {
+      return value && value.toLowerCase() !== "null";
+    }
+
+    function cell(key, value) {
+      if (!hasValue(value)) return "—";
+      if (key === "source_url" && /^https?:\/\//i.test(value)) {
+        return `<a href="${esc(value)}" target="_blank" rel="noopener noreferrer">Source ↗</a>`;
+      }
+      return esc(value);
+    }
+
+    function label(key) {
+      return LABELS[key] || key.replace(/_/g, " ");
+    }
+
+    function statusFor(row) {
+      const our = Number(row.our_value);
+      const target = Number(row.target);
+      if (!Number.isFinite(our) || !Number.isFinite(target)) {
+        return { text: "In review", className: "watch" };
+      }
+      const lowerIsBetter = /cycle time/i.test(row.metric) ||
+        /lead time/i.test(row.metric);
+      const met = lowerIsBetter ? our <= target : our >= target;
+      const close = lowerIsBetter ? our <= target * 1.15 : our >= target * 0.95;
+      if (met) return { text: "At or beyond target", className: "" };
+      if (close) return { text: "Near target", className: "watch" };
+      return { text: "Needs attention", className: "behind" };
+    }
+
+    function valueWithUnit(value, unit) {
+      if (!hasValue(value)) return "—";
+      if (unit === "%") return `${esc(value)}%`;
+      if (/^days?$/i.test(unit)) return `${esc(value)} ${esc(unit)}`;
+      return esc(value);
+    }
+
+    function drawCards(rows) {
+      const cards = document.getElementById("metricCards");
+      const measured = rows.filter(row =>
+        hasValue(row.metric) && hasValue(row.our_value)
+      );
+      if (!measured.length) {
+        cards.innerHTML = '<p class="muted">No measured metrics yet.</p>';
+        return;
+      }
+      cards.innerHTML = measured.map(row => {
+        const status = statusFor(row);
+        const pillar = (row.pillar || "").toLowerCase();
+        return `
+          <article class="metric-card ${esc(pillar)}">
+            <div class="metric-meta">
+              <span>${esc(row.pillar)} / ${esc(row.owner)}</span>
+              <span>${esc(row.as_of || "2026")}</span>
+            </div>
+            <h2>${esc(row.metric)}</h2>
+            <div class="metric-values">
+              <div class="metric-value">
+                <span>Our firm</span>
+                <strong>${valueWithUnit(row.our_value, row.unit)}</strong>
+              </div>
+              <div class="metric-value target">
+                <span>Target</span>
+                <strong>${valueWithUnit(row.target, row.unit)}</strong>
+              </div>
+            </div>
+            <div class="status ${status.className}">${status.text}</div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function drawTable(head, rows) {
+      const board = document.getElementById("board");
+      if (!head.length) throw new Error("metrics.csv has no header row.");
+      if (!rows.length) {
+        board.innerHTML = '<p class="muted">No rows in metrics.csv yet.</p>';
+        return;
+      }
+      board.innerHTML = `<table>
+        <thead><tr>${head.map(h => `<th>${esc(label(h))}</th>`).join("")}</tr></thead>
+        <tbody>${rows.map(row =>
+          `<tr>${head.map(h =>
+            `<td${h === "pillar" ? ' class="pillar"' : ""}>${cell(h, row[h])}</td>`
+          ).join("")}</tr>`
+        ).join("")}</tbody>
+      </table>`;
+    }
+
+    function updatePillars(rows) {
+      const populated = new Set(rows.map(row => (row.pillar || "").trim().toUpperCase()));
+      document.querySelectorAll(".pillar-track .pillar").forEach(pillar => {
+        const active = populated.has(pillar.dataset.pillar);
+        pillar.classList.toggle("active", active);
+        const status = pillar.querySelector(".pillar-status");
+        status.textContent = active ? "Active" : "Not measured";
+      });
+    }
+
+    function draw(text) {
+      const { head, rows } = parseCSV(text);
+      drawCards(rows);
+      drawTable(head, rows);
+      updatePillars(rows);
+
+      const counts = rows.filter(row => hasValue(row.our_value)).length;
+      document.getElementById("metricCount").textContent =
+        `${counts} measured ${counts === 1 ? "metric" : "metrics"} / 5 pillars`;
+
+      const dates = rows.map(row => row.as_of).filter(hasValue).sort();
+      if (dates.length) {
+        document.getElementById("lastUpdated").textContent =
+          `Latest data / ${dates[dates.length - 1].slice(0, 10)}`;
+      }
+    }
+
+    async function loadDashboard() {
+      const err = document.getElementById("err");
+      try {
+        const res = await fetch("metrics.csv?v=" + Date.now());
+        if (!res.ok) throw new Error("Could not load metrics.csv (" + res.status + ")");
+        draw(await res.text());
+      } catch (e) {
+        const saved = document.getElementById("metrics-fallback");
+        if (saved && saved.textContent.trim()) {
+          draw(saved.textContent);
+          err.textContent = "";
+          return;
+        }
+        err.textContent = e.message;
+      }
+    }
+
+    loadDashboard();
+  </script>
 </body>
 </html>
