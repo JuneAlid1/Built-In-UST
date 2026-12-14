@@ -1,9 +1,174 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Deliver Capability | UST Harvest Supply</title>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'DM Sans', sans-serif; }
+    h1, h2, h3 { font-family: 'Playfair Display', serif; }
+    .deliver-page { max-width: 1100px; margin: auto; padding: 40px 24px 70px; }
+    .deliver-nav { display: flex; flex-wrap: wrap; gap: 22px; margin-bottom: 55px; }
+    .deliver-nav a { color: inherit; text-decoration: none; font-weight: 600; }
+    .deliver-hero { padding: 55px 35px; background: #173f32; color: #fff; border-radius: 18px; }
+    .deliver-tag { color: #e5bd68; font-weight: 700; letter-spacing: 2px; }
+    .deliver-hero h1 { font-size: clamp(2.3rem, 5vw, 4rem); margin: 15px 0; }
+    .deliver-hero p { max-width: 720px; line-height: 1.8; }
+    .deliver-section { margin-top: 55px; }
+    .deliver-section h2 { color: #173f32; font-size: 2rem; }
+    .deliver-section p, .deliver-section li { line-height: 1.8; }
+    .deliver-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 18px; margin-top: 25px; }
+    .deliver-card { background: #f4f1e8; border-radius: 14px; padding: 25px; }
+    .deliver-card strong { display: block; color: #173f32; font-size: 2.5rem; }
+    .deliver-card span { color: #555; font-size: .95rem; }
+    .deliver-note { background: #f4f1e8; border-left: 4px solid #c69a45; padding: 18px 22px; margin-top: 20px; line-height: 1.7; }
+    .deliver-link { color: #1d654b; font-weight: 700; }
+    .deliver-footer { margin-top: 60px; padding-top: 25px; border-top: 1px solid #ddd; color: #666; }
+  </style>
 </head>
 <body>
-  <h1>Deliver Capability</h1>
+  <main class="deliver-page">
+    <nav class="deliver-nav">
+      <a href="../../index.html">Home</a>
+      <a href="../../dashboard/index.html">Dashboard</a>
+      <a href="deliver.html">Deliver</a>
+      <a href="return.html">Return</a>
+    </nav>
+
+    <section class="deliver-hero">
+      <div class="deliver-tag">DELIVER CAPABILITY</div>
+      <h1>Delivering Complete Orders On Time</h1>
+      <p>
+        UST Harvest Supply aims to deliver Minnesota-grown agricultural products
+        to manufacturers reliably, completely, and on schedule. Our delivery
+        approach focuses on coordinating transportation, verifying orders, and
+        communicating early when disruptions occur.
+      </p>
+    </section>
+
+    <section class="deliver-section">
+      <h2>1. Our Claim</h2>
+      <p>
+        UST Harvest Supply's proposed delivery model targets a 95% On-Time
+        In-Full (OTIF) rate, compared with a 90% incumbent baseline. OTIF
+        measures whether an order arrives by the promised date and contains
+        the full quantity requested.
+      </p>
+    </section>
+
+    <section class="deliver-section">
+      <h2>2. The Proof: Delivery Performance</h2>
+      <p>
+        Our team uses OTIF to evaluate how consistently orders reach customers
+        on time and in the correct quantities.
+      </p>
+
+      <div class="deliver-metrics">
+        <div class="deliver-card">
+          <strong>90%</strong>
+          <span>Incumbent baseline</span>
+        </div>
+        <div class="deliver-card">
+          <strong>95%</strong>
+          <span>UST modeled performance</span>
+        </div>
+        <div class="deliver-card">
+          <strong>95%</strong>
+          <span>Target performance</span>
+        </div>
+      </div>
+
+      <div class="deliver-note">
+        <strong>Important:</strong> The 95% UST value is a project planning
+        assumption, not measured operating performance. It represents the
+        proposed goal for our supply chain model.
+      </div>
+    </section>
+
+    <section class="deliver-section">
+      <h2>3. How It Works</h2>
+      <p>
+        Reliable delivery depends on coordinating several activities across
+        farms, warehouses, carriers, and customers.
+      </p>
+      <ol>
+        <li><strong>Order verification:</strong> Confirm product type, quantity,
+          quality requirements, and promised delivery date.</li>
+        <li><strong>Shipment scheduling:</strong> Coordinate product readiness,
+          loading times, and customer receiving windows.</li>
+        <li><strong>Transportation planning:</strong> Select carriers and routes
+          based on distance, availability, capacity, and delivery deadlines.</li>
+        <li><strong>Shipment tracking:</strong> Monitor shipments and communicate
+          delays or disruptions before they affect the customer.</li>
+        <li><strong>Delivery confirmation:</strong> Verify that the complete
+          order arrived in acceptable condition and record proof of delivery.</li>
+      </ol>
+    </section>
+
+    <section class="deliver-section">
+      <h2>4. Real-World Evidence</h2>
+      <p>
+        RXO's 2025 Logistics Professionals Guide to KPIs reports that 95%
+        was the most commonly selected acceptable on-time delivery threshold
+        among survey respondents. This supports using 95% as a meaningful
+        planning benchmark for delivery reliability.
+      </p>
+      <p>
+        This industry survey provides context for the on-time target; it does
+        not establish UST's actual OTIF performance.
+      </p>
+      <a class="deliver-link"
+         href="https://rxo.com/wp-content/uploads/2024/11/Logistics-Professionals-Guide-to-KPIs_2025_RXO-Research_Final.pdf"
+         target="_blank" rel="noopener">
+        Read RXO's 2025 Logistics Professionals Guide to KPIs →
+      </a>
+    </section>
+
+    <section class="deliver-section">
+      <h2>5. The Constraint: What Could Go Wrong?</h2>
+      <p>
+        Delivering agricultural products creates challenges that can affect
+        timing and order completeness. Minnesota weather, seasonal harvest
+        availability, traffic, carrier capacity, and inaccurate inventory
+        information can all disrupt shipments.
+      </p>
+      <p>
+        To manage these risks, UST Harvest Supply can maintain backup carriers,
+        build reasonable scheduling buffers, verify inventory before confirming
+        orders, and send proactive updates when delays occur. These actions
+        help reduce surprises and protect customer relationships.
+      </p>
+    </section>
+
+    <section class="deliver-section">
+      <h2>6. Our Signal: Measuring Success</h2>
+      <p>
+        We measure OTIF by dividing the number of orders delivered on time
+        and in full by the total number of orders, then multiplying by 100.
+      </p>
+      <div class="deliver-note">
+        <strong>OTIF =</strong> (Orders delivered on time and in full ÷
+        Total orders) × 100
+      </div>
+      <p>
+        Tracking this metric helps the team identify delivery problems,
+        monitor progress toward the 95% target, and improve transportation
+        reliability.
+      </p>
+      <a class="deliver-link" href="../../dashboard/index.html">
+        View the Team Performance Dashboard →
+      </a>
+    </section>
+
+    <footer class="deliver-footer">
+      <p>UST Harvest Supply | Deliver Capability | Shaquille Ndikum</p>
+    </footer>
+  </main>
 </body>
 </html>
+
