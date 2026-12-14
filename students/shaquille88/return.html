@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Return | UST Harvest Supply</title>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --forest: #173d2b;
+      --cream: #f6f2e8;
+      --gold: #c79a45;
+      --ink: #202820;
+      --muted: #697268;
+      --white: #fff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.65;
+    }
+
+    header {
+      background: var(--forest);
+      color: var(--white);
+      padding: 16px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    header a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    nav { display: flex; gap: 22px; flex-wrap: wrap; }
+
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 55px 24px 80px;
+    }
+
+    .eyebrow {
+      color: #98702d;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      line-height: 1.2;
+    }
+
+    h1 {
+      color: var(--forest);
+      font-size: clamp(2.6rem, 6vw, 4.5rem);
+      margin: 12px 0;
+    }
+
+    h2 {
+      color: var(--forest);
+      font-size: 2rem;
+      margin-top: 0;
+    }
+
+    .intro {
+      max-width: 760px;
+      font-size: 1.12rem;
+      color: #4d584e;
+    }
+
+    section { margin-top: 65px; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--white);
+      padding: 25px;
+      border-radius: 12px;
+      border: 1px solid #e5dfd1;
+    }
+
+    .card h3 { color: var(--forest); margin-top: 0; }
+
+    .metric {
+      color: var(--forest);
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin: 5px 0;
+    }
+
+    .tag {
+      color: #98702d;
+      font-size: .75rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .dark {
+      background: var(--forest);
+      color: var(--white);
+      padding: 32px;
+      border-radius: 12px;
+    }
+
+    .dark h2, .dark h3 { color: var(--white); }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 15px;
+    }
+
+    .step {
+      background: var(--white);
+      border-left: 4px solid var(--gold);
+      padding: 20px;
+      border-radius: 8px;
+    }
+
+    .step strong {
+      color: var(--forest);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    a { color: #8b6428; }
+
+    footer {
+      background: var(--forest);
+      color: var(--white);
+      padding: 25px 7%;
+      text-align: center;
+    }
+
+    footer a { color: #f1d59d; }
+
+    @media (max-width: 600px) {
+      header { align-items: flex-start; }
+      nav { gap: 12px; }
+      main { padding-top: 35px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <a href="../../index.html">UST Harvest Supply</a>
+    <nav>
+      <a href="../../index.html">Home</a>
+      <a href="../../dashboard/index.html">Dashboard</a>
+      <a href="deliver.html">Deliver</a>
+      <a href="return.html">Return</a>
+    </nav>
+  </header>
+
+  <main>
+    <p class="eyebrow">Supply Chain Capability · Return</p>
+    <h1>Making Returns Faster and More Reliable</h1>
+    <p class="intro">
+      UST Harvest Supply connects Minnesota family farms producing wild rice,
+      sweet corn, and sunflower seeds with manufacturers. When products are
+      returned, a clear process helps identify the issue, inspect the product,
+      and decide what happens next without unnecessary delays.
+    </p>
+
+    <section>
+      <p class="eyebrow">01 · The Claim</p>
+      <h2>We aim to process returns in four days.</h2>
+      <p>
+        Our proposed return process targets a reduction in return processing
+        cycle time from the seven-day incumbent benchmark to four days.
+        Faster processing helps manufacturers and suppliers resolve quality
+        issues, make inventory decisions, and reduce delays.
+      </p>
+    </section>
+
+    <section>
+      <p class="eyebrow">02 · The Proof</p>
+      <h2>Our Return Performance Target</h2>
+      <div class="cards">
+        <div class="card">
+          <span class="tag">Incumbent benchmark</span>
+          <div class="metric">7 days</div>
+          <p>APQC reported median return processing cycle time.</p>
+        </div>
+        <div class="card">
+          <span class="tag">UST modeled result</span>
+          <div class="metric">4 days</div>
+          <p>Our proposed operating model target.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Project target</span>
+          <div class="metric">5 days</div>
+          <p>Maximum planned processing cycle time.</p>
+        </div>
+      </div>
+      <p>
+        The four-day result is a project planning assumption, not measured
+        UST operating performance. APQC defines this measure as the days
+        between the initial product return and its final disposition.
+        <a href="https://www.apqc.org/resources/benchmarking/open-standards-benchmarking/measures/return-processing-cycle-time-days" target="_blank" rel="noopener">View APQC benchmark</a>.
+      </p>
+    </section>
+
+    <section>
+      <p class="eyebrow">03 · How It Works</p>
+      <h2>A clear process from return to resolution</h2>
+      <div class="steps">
+        <div class="step">
+          <strong>1. Return Authorization</strong>
+          The customer reports the issue and submits a return request with
+          order information and a reason for return.
+        </div>
+        <div class="step">
+          <strong>2. Product Intake</strong>
+          The returned shipment is received, logged, and matched to its
+          original order.
+        </div>
+        <div class="step">
+          <strong>3. Inspection</strong>
+          Staff check product condition, packaging, documentation, and
+          any possible food safety concerns.
+        </div>
+        <div class="step">
+          <strong>4. Final Disposition</strong>
+          The product is approved for restocking, repacking, supplier return,
+          or disposal, depending on its condition.
+        </div>
+      </div>
+      <p>
+        Recording timestamps at each stage makes delays visible. Assigning
+        one person to approve exceptions helps prevent returned products
+        from sitting without a decision.
+      </p>
+    </section>
+
+    <section class="dark">
+      <p class="eyebrow">04 · Real-World Benchmark</p>
+      <h2>Using APQC to measure return performance</h2>
+      <p>
+        APQC provides a return processing cycle time benchmark based on
+        participating organizations. Its reported median is seven days
+        across a sample of 1,445 companies. This gives our project a
+        reference point for evaluating a proposed four-day process.
+      </p>
+      <p>
+        <a href="https://www.apqc.org/resources/benchmarking/open-standards-benchmarking/measures/return-processing-cycle-time-days" target="_blank" rel="noopener">
+          Read the APQC Return Processing Cycle Time benchmark
+        </a>
+      </p>
+    </section>
+
+    <section>
+      <p class="eyebrow">05 · The Limit</p>
+      <h2>What could slow down returns?</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Quality Disputes</h3>
+          <p>
+            Customers and suppliers may disagree about product condition
+            or responsibility for the issue.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Incomplete Paperwork</h3>
+          <p>
+            Missing order details, return reasons, or inspection records
+            can delay approval.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Food Safety Concerns</h3>
+          <p>
+            Agricultural products may require quarantine and additional
+            inspection before a disposition decision.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Seasonal Staffing</h3>
+          <p>
+            Busy harvest periods may reduce the time available to inspect
+            and process returned products.
+          </p>
+        </div>
+      </div>
+      <p>
+        To manage these constraints, UST Harvest Supply can use standard
+        return reason codes, inspection checklists, product photographs,
+        quarantine procedures, and a clearly assigned approval owner.
+      </p>
+    </section>
+
+    <section>
+      <p class="eyebrow">06 · Our Signal</p>
+      <h2>Track the return processing cycle time</h2>
+      <p>
+        The key signal is the number of days between the initial return
+        and final disposition. Recording both dates for every return
+        allows the team to calculate average processing time, identify
+        bottlenecks, and compare actual results with the four-day model.
+      </p>
+      <p>
+        <a href="../../dashboard/index.html">View the UST Harvest Supply dashboard →</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    UST Harvest Supply · Return Capability · Operations & Supply Chain
+  </footer>
+</body>
+</html>
