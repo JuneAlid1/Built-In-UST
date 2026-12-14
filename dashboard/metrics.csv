@@ -2,3 +2,5 @@ pillar,owner,metric,unit,incumbent_value,our_value,target,real_company,source_ur
 PLAN,Ali Dehdarooni,Crop Yield Forecasting Accuracy,%,88,95,92,NatureSweet,https://calibo.com/resources/case-studies/agriculture-company-mid-sized-usa/,2026-12-12
 SOURCE,Matthew Lizak,Source Cycle Time,days,40,16,20,Cambium (Dallas TX) after deploying Zip - vendor claim,https://zip.com/customers/cambium,2026
 MAKE,Nate Miller,Make Cycle Time,% of baseline lead time,100,80,75,AstraZeneca (Wuxi),https://www.weforum.org/media/world-economic-forum-recognizes-leading-companies-transforming-global-manufacturing-with-ai-innovation-bcdb574963/,2024-10-08
+DELIVER,Shaquille Ndikum,On-Time In-Full Delivery Rate,%,90,95,95,RXO Research,https://rxo.com/wp-content/uploads/2024/11/Logistics-Professionals-Guide-to-KPIs_2025_RXO-Research_Final.pdf
+RETURN,Shaquille Ndikum,Return Processing Cycle Time,days,7,4,5,APQC,https://www.apqc.org/resources/benchmarking/open-standards-benchmarking/measures/return-processing-cycle-time-days
