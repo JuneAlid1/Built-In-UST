@@ -1,36 +1,946 @@
 
-<div class="metric-grid">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planning Capability | UST Harvest Supply</title>
 
-    <div class="metric-card">
-        <div class="label">Incumbent Performance</div>
-        <div class="value">88%</div>
-        <p>
-            Baseline crop yield forecasting accuracy.
-        </p>
+  <style>
+    :root {
+      --green: #285943;
+      --dark-green: #183d2c;
+      --cream: #f5f4ec;
+      --light-green: #e7ecdf;
+      --text: #26382d;
+      --muted: #718075;
+      --white: #ffffff;
+      --border: #dce3d7;
+      --gold: #d5b875;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    /* Navigation */
+
+    .navbar {
+      width: 100%;
+      padding: 20px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--cream);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      color: var(--dark-green);
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--green);
+    }
+
+    /* Hero */
+
+    .hero {
+      background: var(--dark-green);
+      color: var(--white);
+      padding: 95px 10% 90px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 50%;
+      right: -100px;
+      top: -150px;
+    }
+
+    .hero-content {
+      max-width: 850px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 6vw, 70px);
+      line-height: 1.08;
+      letter-spacing: -2px;
+      margin-bottom: 25px;
+      max-width: 800px;
+    }
+
+    .hero p {
+      color: #dce8dd;
+      font-size: 17px;
+      max-width: 650px;
+      line-height: 1.8;
+    }
+
+    .hero-label {
+      display: inline-block;
+      margin-top: 35px;
+      padding: 9px 16px;
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 30px;
+      color: #e4eadf;
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* Intro strip */
+
+    .intro-strip {
+      background: var(--green);
+      color: var(--white);
+      padding: 24px 10%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .intro-strip p {
+      font-size: 14px;
+      max-width: 750px;
+    }
+
+    .intro-strip strong {
+      color: #e5d19a;
+    }
+
+    .strip-number {
+      font-size: 12px;
+      letter-spacing: 2px;
+      white-space: nowrap;
+      color: #dce8dd;
+    }
+
+    /* Main layout */
+
+    .container {
+      width: 82%;
+      max-width: 1150px;
+      margin: auto;
+    }
+
+    .section {
+      padding: 85px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: flex-start;
+      gap: 22px;
+      margin-bottom: 35px;
+    }
+
+    .section-number {
+      color: var(--green);
+      font-size: 14px;
+      font-weight: 800;
+      padding-top: 8px;
+      letter-spacing: 1px;
+    }
+
+    .section-heading h2 {
+      color: var(--dark-green);
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.2;
+      letter-spacing: -1px;
+      margin-bottom: 12px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      max-width: 700px;
+      font-size: 15px;
+    }
+
+    .section-content {
+      margin-left: 45px;
+    }
+
+    /* Our claim */
+
+    .claim-box {
+      background: var(--light-green);
+      border-left: 5px solid var(--green);
+      padding: 30px 35px;
+      border-radius: 0 10px 10px 0;
+    }
+
+    .claim-box p {
+      font-size: 18px;
+      line-height: 1.8;
+      color: var(--dark-green);
+    }
+
+    /* Metric cards */
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 30px;
+    }
+
+    .metric-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      min-height: 190px;
+    }
+
+    .metric-card.featured {
+      background: var(--dark-green);
+      color: var(--white);
+      border-color: var(--dark-green);
+    }
+
+    .metric-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--muted);
+      margin-bottom: 17px;
+    }
+
+    .featured .metric-label {
+      color: #c8d8c9;
+    }
+
+    .metric-value {
+      font-size: 49px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--green);
+      margin-bottom: 14px;
+    }
+
+    .featured .metric-value {
+      color: #e5d19a;
+    }
+
+    .metric-description {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .featured .metric-description {
+      color: #dce8dd;
+    }
+
+    .metric-name {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .metric-name strong {
+      color: var(--dark-green);
+    }
+
+    .metric-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    /* Result statement */
+
+    .result-line {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 25px;
+      padding: 20px 24px;
+      background: var(--light-green);
+      border-radius: 9px;
+      color: var(--dark-green);
+      font-size: 15px;
+    }
+
+    .result-line strong {
+      font-size: 21px;
+      color: var(--green);
+      white-space: nowrap;
+    }
+
+    /* Process */
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 30px;
+    }
+
+    .process-card {
+      padding: 27px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .process-card .step {
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 18px;
+    }
+
+    .process-card h3 {
+      color: var(--dark-green);
+      font-size: 18px;
+      margin-bottom: 12px;
+    }
+
+    .process-card p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    /* Real-world example */
+
+    .case-study {
+      background: var(--dark-green);
+      color: var(--white);
+      padding: 48px;
+      border-radius: 14px;
+      margin-top: 30px;
+    }
+
+    .case-study .case-label {
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 17px;
+    }
+
+    .case-study h3 {
+      font-size: 30px;
+      margin-bottom: 15px;
+    }
+
+    .case-study > p {
+      color: #dce8dd;
+      font-size: 15px;
+      max-width: 780px;
+      line-height: 1.8;
+    }
+
+    .case-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 30px;
+    }
+
+    .case-metric {
+      padding: 22px;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 9px;
+    }
+
+    .case-metric strong {
+      display: block;
+      color: var(--gold);
+      font-size: 34px;
+      margin-bottom: 5px;
+    }
+
+    .case-metric span {
+      color: #dce8dd;
+      font-size: 13px;
+    }
+
+    .case-source {
+      display: inline-block;
+      margin-top: 28px;
+      color: var(--gold);
+      font-size: 13px;
+      text-decoration: none;
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 4px;
+    }
+
+    .case-source:hover {
+      color: var(--white);
+      border-color: var(--white);
+    }
+
+    .case-note {
+      margin-top: 20px;
+      font-size: 12px;
+      color: #b9cbbd;
+    }
+
+    /* Constraint */
+
+    .constraint-box {
+      background: var(--light-green);
+      padding: 32px;
+      border-radius: 10px;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 30px;
+      align-items: start;
+    }
+
+    .constraint-box h3 {
+      color: var(--dark-green);
+      font-size: 21px;
+    }
+
+    .constraint-box p {
+      color: #526458;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    /* Data link */
+
+    .data-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 30px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .data-box h3 {
+      color: var(--dark-green);
+      font-size: 20px;
+      margin-bottom: 7px;
+    }
+
+    .data-box p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .data-link {
+      background: var(--green);
+      color: var(--white);
+      text-decoration: none;
+      padding: 13px 22px;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+
+    .data-link:hover {
+      background: var(--dark-green);
+    }
+
+    /* Footer */
+
+    footer {
+      background: var(--dark-green);
+      color: var(--white);
+      padding: 38px 9%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    footer strong {
+      font-size: 16px;
+      letter-spacing: 1px;
+    }
+
+    footer p {
+      color: #c4d2c6;
+      font-size: 12px;
+      margin-top: 6px;
+    }
+
+    .footer-label {
+      color: #c4d2c6;
+      font-size: 12px;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 800px) {
+      .navbar {
+        padding: 18px 6%;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px;
+      }
+
+      .hero {
+        padding: 70px 7%;
+      }
+
+      .intro-strip {
+        padding: 22px 7%;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .container {
+        width: 88%;
+      }
+
+      .section {
+        padding: 60px 0;
+      }
+
+      .section-content {
+        margin-left: 0;
+      }
+
+      .metric-grid,
+      .process-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .constraint-box {
+        grid-template-columns: 1fr;
+      }
+
+      .case-study {
+        padding: 30px;
+      }
+
+      .data-box {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .case-metrics {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        letter-spacing: -1px;
+      }
+
+      .section-heading {
+        gap: 13px;
+      }
+
+      .result-line {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <a class="brand" href="../../index.html">UST HARVEST SUPPLY</a>
+
+    <div class="nav-links">
+      <a href="../../index.html">Home</a>
+      <a href="../../index.html#story">Our Story</a>
+      <a href="../../index.html#products">Products</a>
+      <a href="../../index.html#traceability">Traceability</a>
+      <a href="#proof">Planning</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">UST Harvest Supply · PLAN</div>
+
+      <h1>Planning for a More Reliable Supply Chain.</h1>
+
+      <p>
+        Effective planning helps us anticipate agricultural supply,
+        understand expected crop yields, and make more informed sourcing
+        decisions for the manufacturers we serve.
+      </p>
+
+      <div class="hero-label">Supply Chain Capability · Planning</div>
+    </div>
+  </header>
+
+  <!-- Intro strip -->
+  <div class="intro-strip">
+    <p>
+      Our planning approach focuses on <strong>crop yield forecasting
+      accuracy</strong> to support better sourcing decisions and improve
+      supply chain reliability.
+    </p>
+
+    <div class="strip-number">CAPABILITY 01 / PLAN</div>
+  </div>
+
+  <main class="container">
+
+    <!-- 01 Our Claim -->
+    <section class="section">
+      <div class="section-heading">
+        <div class="section-number">01</div>
+
+        <div>
+          <h2>Our Claim</h2>
+          <p>What planning means for UST Harvest Supply.</p>
+        </div>
+      </div>
+
+      <div class="section-content">
+        <div class="claim-box">
+          <p>
+            UST Harvest Supply uses crop yield forecasting to estimate
+            agricultural availability and support sourcing decisions.
+            By improving forecasting accuracy, we aim to better anticipate
+            supply, communicate with family farms, and plan orders around
+            expected crop availability.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 The Proof -->
+    <section class="section" id="proof">
+      <div class="section-heading">
+        <div class="section-number">02</div>
+
+        <div>
+          <h2>The Proof</h2>
+          <p>
+            Our simulated planning performance compared with the incumbent
+            benchmark and our project target.
+          </p>
+        </div>
+      </div>
+
+      <div class="section-content">
+
+        <div class="metric-grid">
+
+          <div class="metric-card">
+            <div class="metric-label">Incumbent</div>
+            <div class="metric-value">88%</div>
+            <div class="metric-description">
+              Project comparison benchmark
+            </div>
+          </div>
+
+          <div class="metric-card featured">
+            <div class="metric-label">UST Harvest Supply</div>
+            <div class="metric-value">95%</div>
+            <div class="metric-description">
+              Simulated forecasting accuracy
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-label">Target</div>
+            <div class="metric-value">92%</div>
+            <div class="metric-description">
+              Project performance goal
+            </div>
+          </div>
+
+        </div>
+
+        <div class="metric-name">
+          <strong>Metric:</strong> Crop Yield Forecasting Accuracy
+          <br>
+          <strong>Unit:</strong> Percentage (%)
+          <div class="metric-meta">
+            Owner: Ali &nbsp; | &nbsp; As of: December 12, 2026
+          </div>
+        </div>
+
+        <div class="result-line">
+          <strong>+3 percentage points</strong>
+          <span>
+            UST Harvest Supply's simulated result is above the project
+            target of 92%.
+          </span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 03 How It Works -->
+    <section class="section">
+      <div class="section-heading">
+        <div class="section-number">03</div>
+
+        <div>
+          <h2>How It Works</h2>
+          <p>
+            The planning process connects crop expectations with
+            sourcing and order decisions.
+          </p>
+        </div>
+      </div>
+
+      <div class="section-content">
+        <div class="process-grid">
+
+          <div class="process-card">
+            <div class="step">STEP 01</div>
+            <h3>Estimate Crop Yields</h3>
+            <p>
+              Use available agricultural information and expected
+              harvest conditions to estimate potential crop availability.
+            </p>
+          </div>
+
+          <div class="process-card">
+            <div class="step">STEP 02</div>
+            <h3>Evaluate Supply</h3>
+            <p>
+              Compare expected crop availability with potential
+              manufacturer demand and planned order quantities.
+            </p>
+          </div>
+
+          <div class="process-card">
+            <div class="step">STEP 03</div>
+            <h3>Plan Sourcing</h3>
+            <p>
+              Coordinate with family farms to confirm actual
+              availability, pricing, and delivery expectations before
+              accepting orders.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Real World Example -->
+    <section class="section">
+      <div class="section-heading">
+        <div class="section-number">04</div>
+
+        <div>
+          <h2>Real-World Example</h2>
+          <p>
+            An example of forecasting improvement in the agricultural
+            industry.
+          </p>
+        </div>
+      </div>
+
+      <div class="section-content">
+
+        <div class="case-study">
+          <div class="case-label">Industry Example</div>
+
+          <h3>NatureSweet</h3>
+
+          <p>
+            NatureSweet, a U.S. agricultural company, worked with Calibo
+            to improve its data and forecasting capabilities. The case
+            study describes how the company used a more integrated data
+            environment and forecasting tools to improve planning
+            accuracy and operational visibility.
+          </p>
+
+          <div class="case-metrics">
+
+            <div class="case-metric">
+              <strong>95%</strong>
+              <span>
+                Forecasting accuracy achieved in the case study
+              </span>
+            </div>
+
+            <div class="case-metric">
+              <strong>50%</strong>
+              <span>
+                Faster application development reported in the case study
+              </span>
+            </div>
+
+          </div>
+
+          <a
+            class="case-source"
+            href="https://calibo.com/resources/case-studies/agriculture-company-mid-sized-usa/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Read the NatureSweet Case Study →
+          </a>
+
+          <p class="case-note">
+            Source: Calibo. NatureSweet's reported result is an
+            independent real-world example and is not a measured result
+            from UST Harvest Supply.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 05 The New Constraint -->
+    <section class="section">
+      <div class="section-heading">
+        <div class="section-number">05</div>
+
+        <div>
+          <h2>The New Constraint</h2>
+          <p>
+            Forecasting accuracy does not guarantee that supply will
+            always be available when needed.
+          </p>
+        </div>
+      </div>
+
+      <div class="section-content">
+        <div class="constraint-box">
+
+          <h3>Actual Farm Availability</h3>
+
+          <p>
+            Even with accurate crop yield forecasts, UST Harvest Supply
+            depends on the actual production and availability of its
+            family farm suppliers. Weather, harvest conditions, and
+            farm-level production can affect the quantity available
+            for a specific order. Therefore, forecasted supply must
+            still be confirmed with farms before orders are accepted.
+          </p>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 Explore Our Data -->
+    <section class="section">
+      <div class="section-heading">
+        <div class="section-number">06</div>
+
+        <div>
+          <h2>Explore Our Data</h2>
+          <p>
+            Review the agricultural information behind our planning
+            and sourcing approach.
+          </p>
+        </div>
+      </div>
+
+      <div class="section-content">
+        <div class="data-box">
+
+          <div>
+            <h3>Crop Comparison Data</h3>
+            <p>
+              Explore the crop information used in the UST Harvest
+              Supply project.
+            </p>
+          </div>
+
+          <a
+            class="data-link"
+            href="crop-comparison.csv"
+            target="_blank"
+          >
+            View Crop Data →
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div>
+      <strong>UST HARVEST SUPPLY</strong>
+      <p>Connecting Minnesota agriculture with manufacturers.</p>
     </div>
 
-    <div class="metric-card">
-        <div class="label">UST Harvest Supply</div>
-        <div class="value">95%</div>
-        <p>
-            Simulated crop yield forecasting accuracy.
-        </p>
+    <div class="footer-label">
+      PLAN · Supply Chain Capability
     </div>
+  </footer>
 
-    <div class="metric-card">
-        <div class="label">Planning Target</div>
-        <div class="value">92%</div>
-        <p>
-            Target forecasting accuracy, exceeded by 3 percentage points.
-        </p>
-    </div>
-
-</div>
-
-<div class="note">
-    <strong>Performance note:</strong>
-    UST Harvest Supply achieved a simulated forecasting accuracy
-    of 95%, exceeding its 92% planning target by 3 percentage
-    points. The 88% incumbent benchmark is based on the
-    NatureSweet case study reported by Calibo.
-</div>
+</body>
+</html>
